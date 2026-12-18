@@ -4,81 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>目標マンダラチャート</title>
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-  <style>
-    :root {
-      color: #173452;
-      background: #f4f7fb;
-      font-family: system-ui, sans-serif;
-    }
-    body {
-      display: grid;
-      min-height: 100vh;
-      min-height: 100svh;
-      margin: 0;
-      place-items: center;
-    }
-    main {
-      box-sizing: border-box;
-      width: min(100%, 30rem);
-      padding: 2rem 1.25rem;
-      text-align: center;
-    }
-    h1 { font-size: clamp(1.45rem, 5vw, 2rem); margin: 1rem 0; }
-    img { display: block; width: 88px; height: 88px; margin: auto; border-radius: 19px; }
-    p { margin: 1rem 0 0; line-height: 1.7; }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="launch.js"></script>
 </head>
 <body>
-  <main>
-    <img src="icons/icon-192.png" alt="" width="88" height="88">
+  <main data-digest="007d9741c8729a2a7322538bb179fd3c5b6c0764304116ff5810c656c0276bab">
+    <small>v1.1.0</small>
+    <img src="icons/icon-192.png" alt="" width="80" height="80">
     <h1>目標マンダラチャート</h1>
     <p id="launch-message" role="status">起動リンクを確認しています。</p>
+    <section hidden>
+      <h2>ホーム画面に追加する手順</h2>
+      <ol>
+        <li>Safari・Chromeの「共有」<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v12h16V10h-3"/></svg>をタップ。AndroidのChromeでは右上の「︙」を開きます。</li>
+        <li>「ホーム画面に追加」を選び、「追加」をタップします。</li>
+      </ol>
+      <p>Googleのログイン状態を引き継ぐには、ブラウザで開くのがおすすめです。「Webアプリとして開く」が表示されたら、追加前にオフにしてください。</p>
+      <button type="button">今すぐ開く</button>
+    </section>
   </main>
-  <script>
-    const approvedDigest = '007d9741c8729a2a7322538bb179fd3c5b6c0764304116ff5810c656c0276bab';
-    const message = document.querySelector('#launch-message');
-
-    async function launch() {
-      const currentUrl = new URL(location.href);
-      const fragment = currentUrl.hash;
-      const deploymentId = fragment.slice(1);
-      const setup = currentUrl.search === '?setup=1';
-      if ((!setup && currentUrl.search) || !/^AKfycb[A-Za-z0-9_-]{66}$/.test(deploymentId) || !crypto.subtle) {
-        message.textContent = '指定された起動用リンクを開いてください。';
-        return;
-      }
-
-      message.textContent = '起動リンクを確認しています。';
-      const digestBytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(deploymentId));
-      const digest = Array.from(new Uint8Array(digestBytes), byte => byte.toString(16).padStart(2, '0')).join('');
-      if (currentUrl.href !== location.href) return;
-      if (digest !== approvedDigest) {
-        message.textContent = '指定された起動用リンクを開いてください。';
-        return;
-      }
-
-      if (setup) {
-        currentUrl.search = '';
-        history.replaceState(null, '', currentUrl.href);
-        message.textContent = 'Safariの共有メニューから「ホーム画面に追加」を選ぶか、このページをブックマークに登録してください。';
-        return;
-      }
-
-      message.textContent = 'チャートを開いています。';
-      location.replace('https://script.google.com/macros/s/' + deploymentId + '/exec');
-    }
-
-    function checkLaunch() {
-      launch().catch(() => {
-        message.textContent = '起動リンクを確認できませんでした。';
-      });
-    }
-
-    window.addEventListener('hashchange', checkLaunch);
-    checkLaunch();
-  </script>
 </body>
 </html>
