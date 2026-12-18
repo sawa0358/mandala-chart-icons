@@ -1,0 +1,50 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #152e46;
+  background: linear-gradient(155deg, #e3f3f3, #f6f8fc 65%);
+  line-height: 1.65;
+}
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+main {
+  position: relative;
+  box-sizing: border-box;
+  width: min(29rem, 94vw);
+  margin-block: 1rem;
+  padding: 1.6rem clamp(1rem, 5vw, 2rem);
+  text-align: center;
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 44px #16364412;
+}
+small { position: absolute; right: 1rem; top: .8rem; color: #526779; }
+img { display: block; margin: auto; border-radius: 18px; box-shadow: 0 4px 12px #17345222; }
+h1 { font-size: clamp(1.3rem, 5.7vw, 1.55rem); margin: .75rem 0 .3rem; text-wrap: balance; }
+p { font-size: .9rem; color: #42586b; margin: 0; }
+section { margin-top: 1.25rem; border-top: 1px solid #dae6ec; text-align: left; }
+h2 { font-size: 1.05rem; margin: 1rem 0 .75rem; }
+ol { margin: 0 0 1rem; padding-left: 1.55rem; }
+li { padding-left: .25rem; margin-bottom: .65rem; }
+li::marker { color: #006961; font-weight: 750; }
+svg { fill: none; stroke: #006961; stroke-width: 2; vertical-align: -.2em; margin-right: .25em; }
+section p { border-radius: .75rem; padding: .8rem; background: #edf7f6; color: #205450; }
+button {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  border: none;
+  border-radius: .85rem;
+  background: #006961;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  padding: .8rem;
+  cursor: pointer;
+}
+button:hover { background: #00554e; }
+button:focus-visible { outline: 3px solid #175bb4; outline-offset: 3px; }
